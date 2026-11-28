@@ -3,7 +3,7 @@ import {
   JuliaAtmosphericPhysics,
   Phase1GenesisState,
   Phase2SolarAndChemistryState,
-} from '../types/cosmos';
+} from '@resources/types/cosmos';
 
 /**
  * JuliaPhysics / SciML-inspired Astrophysical N-Body & ClimaAtmos Solver

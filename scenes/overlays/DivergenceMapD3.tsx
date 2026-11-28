@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import * as d3 from 'd3';
-import { CosmosGameState, DivergenceNode, DivergenceLink } from '../types/cosmos';
+import { CosmosGameState, DivergenceNode, DivergenceLink } from '@resources/types/cosmos';
 import { Maximize2, Minimize2, GitBranch, Compass } from 'lucide-react';
 
 interface DivergenceMapD3Props {

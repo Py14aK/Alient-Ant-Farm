@@ -9,6 +9,12 @@ export default defineConfig(() => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        '@scenes': path.resolve(__dirname, 'scenes'),
+        '@scripts': path.resolve(__dirname, 'scripts'),
+        '@autoload': path.resolve(__dirname, 'autoload'),
+        '@resources': path.resolve(__dirname, 'resources'),
+        '@addons': path.resolve(__dirname, 'addons'),
+        '@workflow': path.resolve(__dirname, 'workflow'),
       },
     },
     server: {

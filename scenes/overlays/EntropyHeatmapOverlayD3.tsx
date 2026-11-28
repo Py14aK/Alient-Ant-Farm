@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { CosmosGameState } from '../types/cosmos';
+import { CosmosGameState } from '@resources/types/cosmos';
 import { Flame, ShieldAlert, Activity, EyeOff } from 'lucide-react';
 
 interface EntropyHeatmapOverlayD3Props {
@@ -190,9 +190,9 @@ export const EntropyHeatmapOverlayD3: React.FC<EntropyHeatmapOverlayD3Props> = (
         .join('path')
         .attr('d', d3.geoPath())
         .attr('fill', (d) => colorScale(d.value))
-        .attr('fill-opacity', (d, i) => 0.08 + (i / densityData.length) * 0.34)
+        .attr('fill-opacity', (_d, i) => 0.08 + (i / densityData.length) * 0.34)
         .attr('stroke', (d) => colorScale(d.value))
-        .attr('stroke-width', (d, i) => (i % 3 === 0 ? 1.4 : 0.6))
+        .attr('stroke-width', (_d, i) => (i % 3 === 0 ? 1.4 : 0.6))
         .attr('stroke-opacity', 0.65);
 
       // Isometric tactical grid lines inside the heatmap overlay
@@ -250,7 +250,12 @@ export const EntropyHeatmapOverlayD3: React.FC<EntropyHeatmapOverlayD3Props> = (
 
     renderHeatmap();
     window.addEventListener('resize', renderHeatmap);
-    return () => window.removeEventListener('resize', renderHeatmap);
+    const ro = new ResizeObserver(() => renderHeatmap());
+    ro.observe(containerEl);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', renderHeatmap);
+    };
   }, [visible, hotspots, gameState.globalTurn]);
 
   if (!visible) return null;
@@ -258,7 +263,7 @@ export const EntropyHeatmapOverlayD3: React.FC<EntropyHeatmapOverlayD3Props> = (
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-10 pointer-events-none overflow-hidden select-none"
+      className="absolute inset-0 z-10 pointer-events-none overflow-hidden select-none"
       aria-label="D3 Entropy Index & Stasis Force Viewport Heatmap Overlay"
     >
       {/* D3 Contour Heatmap SVG */}
@@ -277,18 +282,17 @@ export const EntropyHeatmapOverlayD3: React.FC<EntropyHeatmapOverlayD3Props> = (
           className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-pointer group"
         >
           <div className="relative flex items-center justify-center">
-            <span className="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-rose-500/40" />
-            <div className="px-2 py-0.5 rounded-sm bg-[#12060B]/95 border border-rose-500/80 text-[10px] font-mono text-rose-200 shadow-lg flex items-center gap-1">
+            <div className="px-2 py-0.5 rounded bg-[#12060B]/95 border border-rose-500/80 text-[10px] font-mono text-rose-200 shadow-lg flex items-center gap-1">
               <Flame className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="font-bold text-amber-300">{hs.intensity}%</span>
+              <span className="font-bold text-amber-300 tabular-nums">{hs.intensity}%</span>
               <span className="hidden sm:inline truncate max-w-[130px]">{hs.label}</span>
             </div>
           </div>
         </div>
       ))}
 
-      {/* Top-Right StarCraft 1 Entropy Telemetry Legend & Stasis Inspector */}
-      <div className="fixed top-14 right-4 z-20 w-80 bg-[#080C0A]/95 border-2 border-rose-500/70 rounded-sm p-3 pointer-events-auto shadow-2xl font-mono text-xs">
+      {/* Top-Right Entropy Telemetry Legend & Stasis Inspector scoped inside 3D stage */}
+      <div className="absolute top-3 right-3 z-20 w-72 bg-[#080C0E]/95 border border-rose-500/60 rounded-md p-3 pointer-events-auto shadow-xl font-mono text-xs">
         <div className="flex items-center justify-between border-b border-rose-500/40 pb-1.5 mb-2">
           <div className="flex items-center gap-1.5 text-rose-400 font-bold uppercase tracking-wider">
             <ShieldAlert className="w-4 h-4 text-rose-400" />

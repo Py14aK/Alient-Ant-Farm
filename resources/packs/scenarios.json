@@ -1,0 +1,88 @@
+{
+  "1": [
+    {
+      "label": "Standard Model: SU(3) Confinement + Inflation + 1.0 M☉ Yellow Sun",
+      "badge": "Yellow Sun (4th Planet Goldilocks)",
+      "p1Active": "Trigger exponential Cosmic Inflation (phi field) and SU(3) quark confinement into protons",
+      "p1Passive": "CP-violation time asymmetry so matter survives over antimatter (forward arrow of time)",
+      "p2Active": "Collapse hydrogen-carbon molecular cloud into a 1.0 M_sun Yellow G-Type Sun",
+      "p2Passive": "Balanced Newtonian gravity and U(1) electromagnetism seeding heavy elements"
+    },
+    {
+      "label": "Hot Blue Giant Sun (1.65 M☉) + High Electromagnetism",
+      "badge": "Outer Goldilocks Shift",
+      "p1Active": "Hyper-compress massive molecular nebula with strong SU(3) fusion coupling into a 1.65 M_sun Blue Star",
+      "p1Passive": "Intense U(1) electromagnetic plasma filaments across the proto-planetary disk",
+      "p2Active": "Synthesize dense iron, sulfur, and silicate rings in the outer orbits",
+      "p2Passive": "Reversible quantum time-symmetry echoes slowing entropy"
+    }
+  ],
+  "2": [
+    {
+      "label": "4th Planet Dense Goldilocks -> Sky Whales & Full Trichromatic + Rod Eyes!",
+      "badge": "Hitchhiker’s Sky Whales",
+      "p1Active": "On the 4th planet, build a dense 1.45G buoyant H2O atmosphere with aero-plankton & Sky Whales",
+      "p1Passive": "DNA double-helix stability + wood-eating mushrooms + sulfur-fixing bacteria",
+      "p2Active": "Evolve the Eye with 3 color cone distributions (Red-in-the-middle cheat) AND Rhodopsin Rods for night contours",
+      "p2Passive": "Lateral inhibition contrast perception & clear night stargazing without Kokošja Slepota"
+    },
+    {
+      "label": "Forgot Rods -> Kokošja Slepota (Night Blindness) + Purple Great Fire!",
+      "badge": "Night Blindness & Great Fire",
+      "p1Active": "Cover the continents in purple retinal trees and woody lignin polymers",
+      "p1Passive": "Zero wood-eating bacteria or mushrooms exist to decompose fallen timber",
+      "p2Active": "Evolve 2-cone dichromatic eyes (missing Red cone -> Color Blindness) and FORGET Rod photoreceptors",
+      "p2Passive": "Kokošja Slepota (Night Blindness): aliens cannot see stars in the dark or contours in shadow"
+    },
+    {
+      "label": "Oops, Forgot Bacteria -> Runaway Venusian Acid World",
+      "badge": "Venusian Greenhouse",
+      "p1Active": "Outgas dense CO2 and sulfuric acid plumes across the planet",
+      "p1Passive": "Zero carbon-fixing or sulfur-reducing bacteria in the primordial soup",
+      "p2Active": "Seed RNA-only extremophiles beneath boiling yellow sulfuric clouds",
+      "p2Passive": "High optical depth trapping infrared heat via ClimaAtmos radiative transfer"
+    }
+  ],
+  "3": [
+    {
+      "label": "The Wheel Loophole Duel: P1 Invents Wheel -> P2 Makes It Square!",
+      "badge": "Loophole Comedy",
+      "p1Active": "Invent the wheel attached to wooden carts for hauling colony timber",
+      "p1Passive": "Paved logging roads linking the forest to the citadel",
+      "p2Active": "You never said a ROUND wheel! Make all their wheels strictly SQUARE blocks!",
+      "p2Passive": "Bumpy cobble roads causing square-wheeled wagons to clunk at 25% speed"
+    },
+    {
+      "label": "Steam Boiler Loophole -> Used for Döner Kebab Spits & Automatons!",
+      "badge": "Anthropological History",
+      "p1Active": "Invent a coal-fired steam boiler and spinning steam turbine (aeolipile)",
+      "p1Passive": "High-pressure copper steam pipes and brass gears",
+      "p2Active": "Since no locomotive drivetrain was described, use the steam turbines exclusively to spin vertical Döner kebab spits and temple automatons!",
+      "p2Passive": "Delicious roasted meat aroma distracting soldiers & lumberjacks across the colony"
+    },
+    {
+      "label": "Inventing the Hut (\"Mud, Wood, Leaves\") vs. Monsoon Rain",
+      "badge": "Literal AI Physics",
+      "p1Active": "Invent the Hut: pile mud, wood, and leaves together for colonist housing",
+      "p1Passive": "Rapid coastal village expansion along the low-ground shoreline",
+      "p2Active": "Summon torrential monsoon rain and gale winds over the unframed mud-leaf huts",
+      "p2Passive": "Without a triangulated roof truss or kiln bricks, wet mud melts into soup!"
+    },
+    {
+      "label": "Burn Oil & Coal -> Global Warming Melts Ice & Drowns the Coast!",
+      "badge": "Climate Deluge",
+      "p1Active": "Drill deep thermal boreholes and burn underground oil & coal seams for Satisfractured 3n+1 factories",
+      "p1Passive": "Unchecked greenhouse CO2 emissions spiking atmospheric optical depth tau",
+      "p2Active": "Melt the polar glacier ice blocks and raise global sea levels by +3 meters",
+      "p2Passive": "Coastal inundation drowning low-ground huts, roads, and un-adapted units"
+    },
+    {
+      "label": "StarCraft / AoE Siege: 100 Orcs + Wind vs. Elven Archers + Rain -> Mud",
+      "badge": "RTS Siege Emergence",
+      "p1Active": "100 armored Orc raiders charging in front of the high-ground rampart gates",
+      "p1Passive": "Fierce crosswind blowing across the valley deflecting arrows",
+      "p2Active": "Elite Elven archers stationed atop the stepped cliff walls firing volleys",
+      "p2Passive": "Torrential rain turning the low-ground soil blocks into deep sticky mud"
+    }
+  ]
+}

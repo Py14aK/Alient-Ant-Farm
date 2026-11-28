@@ -1,0 +1,49 @@
+{
+  "name": "Aethelgard: First We Must Prompt The Universe",
+  "engine": "GADOX (Babylon.js + Headless Fixed-Timestep Core)",
+  "configVersion": 1,
+  "mainScene": "scenes/App.tsx",
+  "aliases": {
+    "@scenes": "./scenes",
+    "@scripts": "./scripts",
+    "@autoload": "./autoload",
+    "@resources": "./resources",
+    "@addons": "./addons",
+    "@workflow": "./workflow"
+  },
+  "autoload": {
+    "CausalEngine": "autoload/causalEngine.ts",
+    "ContentPacks": "autoload/contentPacks.ts",
+    "SoundBus": "autoload/sound.ts"
+  },
+  "scenes": {
+    "phase1": "scenes/phase1/Phase1GenesisStage.tsx",
+    "phase2": "scenes/phase2/Phase2OrbitsStage.tsx",
+    "phase3": "scenes/phase3/CosmicViewport3D.tsx"
+  },
+  "scripts": {
+    "babylonCore": "scripts/core/babylonEngine.ts",
+    "fixedLoop": "scripts/core/FixedTimestepLoop.ts",
+    "phaseRegistry": "scripts/core/PhasePluginRegistry.ts",
+    "genesis3D": "scripts/babylon/BabylonGenesisEngine.ts",
+    "colony3D": "scripts/babylon/BabylonColonyEngine.ts",
+    "physicsSolver": "scripts/physics/juliaPhysicsSolver.ts"
+  },
+  "resources": {
+    "worlds": "resources/packs/worlds.json",
+    "scenarios": "resources/packs/scenarios.json",
+    "loopholeRules": "resources/packs/loopholeRules.json",
+    "types": "resources/types/cosmos.ts",
+    "theme": "resources/styles/index.css"
+  },
+  "addons": {
+    "phasePlugins": "addons/phases/phasePlugins.ts",
+    "scienceOracle": "addons/oracle/ScienceOracleChat.tsx",
+    "googleChatComms": "addons/comms/GoogleChatSidePanel.tsx"
+  },
+  "workflow": {
+    "orchestrator": "workflow/AGENTIC_ORCHESTRATOR.md",
+    "dreamSkill": "workflow/DREAM_SKILL.md"
+  },
+  "tests": "tests/engineCore.test.ts"
+}

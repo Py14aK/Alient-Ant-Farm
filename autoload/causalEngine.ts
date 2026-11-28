@@ -1,241 +1,30 @@
 import {
   CandidateCelestialBody,
   CausalSynergyItem,
-  CelestialWorldType,
+  CosmicPhase,
   CosmosGameState,
   EmergentPlanetArchetype,
-  ImplementedColonyFeature,
   MainAlienSpecies,
   Phase1GenesisState,
   Phase2SolarAndChemistryState,
   TurnChronicleEntry,
-} from '../types/cosmos';
+} from '@resources/types/cosmos';
 import {
   computeGoldilocksBoundsAU,
   solveJuliaAtmosphericPhysics,
   updateCandidateWorldsForSun,
-} from './juliaPhysicsSolver';
+} from '@scripts/physics/juliaPhysicsSolver';
 
-export const CANDIDATE_WORLDS: CandidateCelestialBody[] = [
-  {
-    id: 'scorched_inner',
-    orbitNumber: 1,
-    name: '1st Orbit: Vulcan-I (Inner Slag)',
-    subtitle: 'Tidal-Locked Silicate Cinder · 0.38 AU',
-    orbitRadiusAU: 6.8,
-    eccentricity: 0.08,
-    angle: 0.4,
-    massEarth: 0.4,
-    baseSize: 0.85,
-    baseColorHex: '#DC2626',
-    accentColorHex: '#F97316',
-    hasRingOrMoon: false,
-    defaultDensityG: 0.95,
-    defaultAcidity: 65,
-    defaultH2O: 5,
-    inGoldilocksZone: false,
-    description:
-      '1st planet from the Sun. Scorched under a Yellow Sun, but becomes the Goldilocks Habitable World if Phase I ignites a cool Red Dwarf star!',
-  },
-  {
-    id: 'venusian_rocky',
-    orbitNumber: 2,
-    name: '2nd Orbit: Cythera-II (Sulfur Veil)',
-    subtitle: 'Dense Basalt Mantle · 0.72 AU',
-    orbitRadiusAU: 10.0,
-    eccentricity: 0.02,
-    angle: 1.7,
-    massEarth: 0.92,
-    baseSize: 1.15,
-    baseColorHex: '#EAB308',
-    accentColorHex: '#CA8A04',
-    hasRingOrMoon: false,
-    defaultDensityG: 1.1,
-    defaultAcidity: 68,
-    defaultH2O: 22,
-    inGoldilocksZone: false,
-    description:
-      '2nd planet from the Sun. Teeters on the edge of a runaway Venusian greenhouse if players forget to prompt sulfur/carbon-fixing bacteria!',
-  },
-  {
-    id: 'martian',
-    orbitNumber: 3,
-    name: '3rd Orbit: Ares-III (Iron Canyon)',
-    subtitle: 'Rusted Oxide Plateaus · 0.88 AU',
-    orbitRadiusAU: 13.2,
-    eccentricity: 0.07,
-    angle: 2.9,
-    massEarth: 0.55,
-    baseSize: 1.0,
-    baseColorHex: '#EA580C',
-    accentColorHex: '#F59E0B',
-    hasRingOrMoon: false,
-    defaultDensityG: 0.65,
-    defaultAcidity: 32,
-    defaultH2O: 30,
-    inGoldilocksZone: false,
-    description:
-      '3rd planet from the Sun. Iron-rich canyons and subterranean ice aquifers ready for Satisfractured conveyor lines or borehole terraforming.',
-  },
-  {
-    id: 'goldilocks_earth',
-    orbitNumber: 4,
-    name: '4th Orbit: Aethel-IV (Goldilocks Cradle)',
-    subtitle: 'Yellow-Sun Habitable Zone · 1.00 AU',
-    orbitRadiusAU: 16.5,
-    eccentricity: 0.03,
-    angle: 4.1,
-    massEarth: 1.25,
-    baseSize: 1.4,
-    baseColorHex: '#2563EB',
-    accentColorHex: '#10B981',
-    hasRingOrMoon: true,
-    defaultDensityG: 1.35,
-    defaultAcidity: 22,
-    defaultH2O: 68,
-    inGoldilocksZone: true,
-    description:
-      '4th planet from the Sun! Around a 1.0 M_sun Yellow Sun, this is the quintessential Goldilocks Earth—and if you make its atmosphere dense enough, buoyant Sky Whales (à la Hitchhiker’s Guide) evolve in the clouds!',
-  },
-  {
-    id: 'failed_star_moon',
-    orbitNumber: 5,
-    name: '5th Orbit: Tiamat-V (Failed Star Moon)',
-    subtitle: 'Exomoon of a Brown Dwarf · 1.52 AU',
-    orbitRadiusAU: 21.2,
-    eccentricity: 0.04,
-    angle: 5.0,
-    massEarth: 1.85,
-    baseSize: 1.75,
-    baseColorHex: '#9333EA',
-    accentColorHex: '#EC4899',
-    hasRingOrMoon: true,
-    defaultDensityG: 1.8,
-    defaultAcidity: 45,
-    defaultH2O: 50,
-    inGoldilocksZone: false,
-    description:
-      '5th orbit: A heavy moon orbiting a Failed Brown-Dwarf Star. Easily becomes "Too Dense" (1.8G+) or a Goldilocks refuge if Phase I ignites a Hot Blue Giant Sun!',
-  },
-  {
-    id: 'comet',
-    orbitNumber: 6,
-    name: '6th Orbit: Halcyon-VI (Great Comet)',
-    subtitle: 'Eccentric Volatile Ice-Core · 2.10 AU',
-    orbitRadiusAU: 25.5,
-    eccentricity: 0.38,
-    angle: 5.9,
-    massEarth: 0.3,
-    baseSize: 0.85,
-    baseColorHex: '#38BDF8',
-    accentColorHex: '#E0F2FE',
-    hasRingOrMoon: false,
-    defaultDensityG: 0.4,
-    defaultAcidity: 15,
-    defaultH2O: 90,
-    inGoldilocksZone: false,
-    description:
-      '6th orbit: Eccentric icy comet overflowing with H2O and organic sugars that readily ferment into volatile Alcohol Seas.',
-  },
-];
+import {
+  WORLD_PACK,
+  SCENARIO_PACK,
+  getLoopholeRuleById,
+  type PromptInspirationPreset,
+} from '@autoload/contentPacks';
 
-export interface PromptInspirationPreset {
-  label: string;
-  p1Active: string;
-  p1Passive: string;
-  p2Active: string;
-  p2Passive: string;
-  badge: string;
-}
-
-export const PHASE_PRESETS: Record<1 | 2 | 3, PromptInspirationPreset[]> = {
-  1: [
-    {
-      label: 'Standard Model: SU(3) Confinement + Inflation + 1.0 M☉ Yellow Sun',
-      badge: 'Yellow Sun (4th Planet Goldilocks)',
-      p1Active: 'Trigger exponential Cosmic Inflation (phi field) and SU(3) quark confinement into protons',
-      p1Passive: 'CP-violation time asymmetry so matter survives over antimatter (forward arrow of time)',
-      p2Active: 'Collapse hydrogen-carbon molecular cloud into a 1.0 M_sun Yellow G-Type Sun',
-      p2Passive: 'Balanced Newtonian gravity and U(1) electromagnetism seeding heavy elements',
-    },
-    {
-      label: 'Hot Blue Giant Sun (1.65 M☉) + High Electromagnetism',
-      badge: 'Outer Goldilocks Shift',
-      p1Active: 'Hyper-compress massive molecular nebula with strong SU(3) fusion coupling into a 1.65 M_sun Blue Star',
-      p1Passive: 'Intense U(1) electromagnetic plasma filaments across the proto-planetary disk',
-      p2Active: 'Synthesize dense iron, sulfur, and silicate rings in the outer orbits',
-      p2Passive: 'Reversible quantum time-symmetry echoes slowing entropy',
-    },
-  ],
-  2: [
-    {
-      label: '4th Planet Dense Goldilocks -> Sky Whales & Full Trichromatic + Rod Eyes!',
-      badge: 'Hitchhiker’s Sky Whales',
-      p1Active: 'On the 4th planet, build a dense 1.45G buoyant H2O atmosphere with aero-plankton & Sky Whales',
-      p1Passive: 'DNA double-helix stability + wood-eating mushrooms + sulfur-fixing bacteria',
-      p2Active: 'Evolve the Eye with 3 color cone distributions (Red-in-the-middle cheat) AND Rhodopsin Rods for night contours',
-      p2Passive: 'Lateral inhibition contrast perception & clear night stargazing without Kokošja Slepota',
-    },
-    {
-      label: 'Forgot Rods -> Kokošja Slepota (Night Blindness) + Purple Great Fire!',
-      badge: 'Night Blindness & Great Fire',
-      p1Active: 'Cover the continents in purple retinal trees and woody lignin polymers',
-      p1Passive: 'Zero wood-eating bacteria or mushrooms exist to decompose fallen timber',
-      p2Active: 'Evolve 2-cone dichromatic eyes (missing Red cone -> Color Blindness) and FORGET Rod photoreceptors',
-      p2Passive: 'Kokošja Slepota (Night Blindness): aliens cannot see stars in the dark or contours in shadow',
-    },
-    {
-      label: 'Oops, Forgot Bacteria -> Runaway Venusian Acid World',
-      badge: 'Venusian Greenhouse',
-      p1Active: 'Outgas dense CO2 and sulfuric acid plumes across the planet',
-      p1Passive: 'Zero carbon-fixing or sulfur-reducing bacteria in the primordial soup',
-      p2Active: 'Seed RNA-only extremophiles beneath boiling yellow sulfuric clouds',
-      p2Passive: 'High optical depth trapping infrared heat via ClimaAtmos radiative transfer',
-    },
-  ],
-  3: [
-    {
-      label: 'The Wheel Loophole Duel: P1 Invents Wheel -> P2 Makes It Square!',
-      badge: 'Loophole Comedy',
-      p1Active: 'Invent the wheel attached to wooden carts for hauling colony timber',
-      p1Passive: 'Paved logging roads linking the forest to the citadel',
-      p2Active: 'You never said a ROUND wheel! Make all their wheels strictly SQUARE blocks!',
-      p2Passive: 'Bumpy cobble roads causing square-wheeled wagons to clunk at 25% speed',
-    },
-    {
-      label: 'Steam Boiler Loophole -> Used for Döner Kebab Spits & Automatons!',
-      badge: 'Anthropological History',
-      p1Active: 'Invent a coal-fired steam boiler and spinning steam turbine (aeolipile)',
-      p1Passive: 'High-pressure copper steam pipes and brass gears',
-      p2Active: 'Since no locomotive drivetrain was described, use the steam turbines exclusively to spin vertical Döner kebab spits and temple automatons!',
-      p2Passive: 'Delicious roasted meat aroma distracting soldiers & lumberjacks across the colony',
-    },
-    {
-      label: 'Inventing the Hut ("Mud, Wood, Leaves") vs. Monsoon Rain',
-      badge: 'Literal AI Physics',
-      p1Active: 'Invent the Hut: pile mud, wood, and leaves together for colonist housing',
-      p1Passive: 'Rapid coastal village expansion along the low-ground shoreline',
-      p2Active: 'Summon torrential monsoon rain and gale winds over the unframed mud-leaf huts',
-      p2Passive: 'Without a triangulated roof truss or kiln bricks, wet mud melts into soup!',
-    },
-    {
-      label: 'Burn Oil & Coal -> Global Warming Melts Ice & Drowns the Coast!',
-      badge: 'Climate Deluge',
-      p1Active: 'Drill deep thermal boreholes and burn underground oil & coal seams for Satisfractured 3n+1 factories',
-      p1Passive: 'Unchecked greenhouse CO2 emissions spiking atmospheric optical depth tau',
-      p2Active: 'Melt the polar glacier ice blocks and raise global sea levels by +3 meters',
-      p2Passive: 'Coastal inundation drowning low-ground huts, roads, and un-adapted units',
-    },
-    {
-      label: 'StarCraft / AoE Siege: 100 Orcs + Wind vs. Elven Archers + Rain -> Mud',
-      badge: 'RTS Siege Emergence',
-      p1Active: '100 armored Orc raiders charging in front of the high-ground rampart gates',
-      p1Passive: 'Fierce crosswind blowing across the valley deflecting arrows',
-      p2Active: 'Elite Elven archers stationed atop the stepped cliff walls firing volleys',
-      p2Passive: 'Torrential rain turning the low-ground soil blocks into deep sticky mud',
-    },
-  ],
-};
+export const CANDIDATE_WORLDS: CandidateCelestialBody[] = WORLD_PACK;
+export type { PromptInspirationPreset };
+export const PHASE_PRESETS: Record<1 | 2 | 3, PromptInspirationPreset[]> = SCENARIO_PACK;
 
 export function evaluatePlanetArchetype(
   p2: Phase2SolarAndChemistryState,
@@ -477,6 +266,8 @@ export function createInitialCosmosState(): CosmosGameState {
 
   return {
     phase: 1,
+    maxUnlockedPhase: 1,
+    phase1Locked: false,
     globalTurn: 1,
     activePlayerTurn: 'player1',
     lastPlayerMove: null,
@@ -779,17 +570,17 @@ export function applyDeterministicAndAiWeave(
     next.phase3.divergenceScores.alphaCentauriXenobio += 8;
     next.phase3.divergenceScores.blackAndWhiteMiracles += 6;
 
-    // Seamless Phase I -> Phase II Automatic Outflow!
-    next.phase = 2;
+    // Unlock Phase II deliberately (let players review Phase I charts before advancing)
+    next.maxUnlockedPhase = Math.max(next.maxUnlockedPhase, 2) as CosmicPhase;
     next.phaseTransitionBanner = {
       fromPhase: 1,
       toPhase: 2,
-      title: `Phase I → Phase II Outflow: ${next.phase1.starSpectralClass} Ignited!`,
-      summary: `SU(3) nuclear binding and Cosmic Inflation birthed a ${next.phase1.sunMassSolar.toFixed(2)} M☉ Sun (L = ${next.phase1.sunLuminositySolar} L☉). By N-Body laws, ${goldilocksWorld?.name || 'the 4th Planet'} now sits in the Goldilocks Zone!`,
+      title: `Phase II Unlocked · ${next.phase1.starSpectralClass} Ignited`,
+      summary: `SU(3) nuclear binding and Cosmic Inflation birthed a ${next.phase1.sunMassSolar.toFixed(2)} M☉ Sun (L = ${next.phase1.sunLuminositySolar} L☉). ${goldilocksWorld?.name || 'Orbit #4'} now sits in the Goldilocks Zone. Refine Phase I further or advance to Phase II when ready.`,
     };
 
-    headline = `Big Bang & SU(3) Outflow: ${next.phase1.starSpectralClass} Forms Solar System!`;
-    narrative = `Phase I complete! With SU(3) quark confinement, CP time asymmetry, and ${next.phase1.sunMassSolar.toFixed(2)} M☉ stellar mass, the Solar System has coalesced. Moving automatically into Phase II (Solar System & Ocular/Molecular Evolution).`;
+    headline = `Big Bang & SU(3) Ignition: ${next.phase1.starSpectralClass} Coalesces`;
+    narrative = `Stellar ignition achieved! With SU(3) quark confinement, CP asymmetry, and ${next.phase1.sunMassSolar.toFixed(2)} M☉ stellar mass, Phase II (Solar System & Ocular Evolution) is now unlocked.`;
     entropyCounterLaw = 'Entropy induces radiative cooling across the outer proto-planetary disk.';
   } else if (next.phase === 2) {
     next.phase2.turnCount += 1;
@@ -826,12 +617,17 @@ export function applyDeterministicAndAiWeave(
     }
 
     // Evolution of the Eye: 3 Cones + Rods vs. Kokošja Slepota (Night Blindness)
+    const negatedNightBlindness =
+      combined.includes('without koko') ||
+      combined.includes('without slepota') ||
+      combined.includes('prevent night blind');
     if (
-      combined.includes('kokos') ||
-      combined.includes('slepota') ||
-      combined.includes('forget rod') ||
-      combined.includes('no rod') ||
-      combined.includes('night blind')
+      !negatedNightBlindness &&
+      (combined.includes('kokos') ||
+        combined.includes('slepota') ||
+        combined.includes('forget rod') ||
+        combined.includes('no rod') ||
+        combined.includes('night blind'))
     ) {
       next.phase2.ocular.rodsPresent = false;
       next.phase2.ocular.kokosjaSlepotaActive = true;
@@ -843,7 +639,12 @@ export function applyDeterministicAndAiWeave(
         outcome: 'KOKOŠJA SLEPOTA (Night Blindness)! Aliens lose dark contour vision and CANNOT SEE THE STARS at night!',
         impactType: 'loophole_twist',
       });
-    } else if (combined.includes('rod') || combined.includes('rhodopsin') || combined.includes('contour')) {
+    } else if (
+      negatedNightBlindness ||
+      combined.includes('rod') ||
+      combined.includes('rhodopsin') ||
+      combined.includes('contour')
+    ) {
       next.phase2.ocular.rodsPresent = true;
       next.phase2.ocular.kokosjaSlepotaActive = false;
       next.phase2.ocular.canSeeStarsAtNight = true;
@@ -889,20 +690,19 @@ export function applyDeterministicAndAiWeave(
     next.phase3.divergenceScores.alphaCentauriXenobio += 18;
     next.phase3.divergenceScores.blackAndWhiteMiracles += 10;
 
-    // Seamless transition from Phase II -> Phase III once chemistry & biology are seeded!
+    // Unlock Phase III deliberately once planetary chemistry & biology are seeded
     if (next.phase2.turnCount >= 1) {
-      next.phase2.worldLockedInStone = true;
-      next.phase = 3;
+      next.maxUnlockedPhase = 3;
       next.phaseTransitionBanner = {
         fromPhase: 2,
         toPhase: 3,
-        title: `Phase II → Phase III Descent: ${next.mainAlien.name} Awaken!`,
-        summary: `Planet Constitution SET IN STONE (${next.phase2.atmosphericPhysics.surfacePressureBar} bar, ${next.phase2.atmosphericPhysics.surfaceTempC}°C, Sky Whales: ${next.phase2.atmosphericPhysics.skyWhalesPresent ? 'YES' : 'NO'}, Kokošja Slepota: ${next.phase2.ocular.kokosjaSlepotaActive ? 'YES' : 'NO'}). Entering the Sprite StarCraft Voxel Ant-Farm!`,
+        title: `Phase III Unlocked · ${next.mainAlien.name} Ready to Descend`,
+        summary: `Atmospheric solver converged (${next.phase2.atmosphericPhysics.surfacePressureBar} bar, ${next.phase2.atmosphericPhysics.surfaceTempC}°C, Sky Whales: ${next.phase2.atmosphericPhysics.skyWhalesPresent ? 'Active' : 'None'}, Night Vision: ${next.phase2.ocular.kokosjaSlepotaActive ? 'Kokošja Slepota' : 'Rods Active'}). Refine Phase II or lock the world in stone to enter the 3D Voxel Colony.`,
       };
     }
 
-    headline = `Phase II Alchemy: ${next.mainAlien.name} (${next.phase2.emergentArchetype.replace(/_/g, ' ').toUpperCase()})`;
-    narrative = `JuliaPhysics atmospheric solver locked in P₀ = ${next.phase2.atmosphericPhysics.surfacePressureBar} bar, T_surf = ${next.phase2.atmosphericPhysics.surfaceTempC}°C, H₂O boiling at ${next.phase2.atmosphericPhysics.waterBoilingPointC}°C. ${next.mainAlien.loreSummary}`;
+    headline = `Phase II Alchemy: ${next.mainAlien.name} (${next.phase2.emergentArchetype.replace(/_/g, ' ')})`;
+    narrative = `JuliaPhysics atmospheric solver computed P₀ = ${next.phase2.atmosphericPhysics.surfacePressureBar} bar, T_surf = ${next.phase2.atmosphericPhysics.surfaceTempC}°C, H₂O boiling at ${next.phase2.atmosphericPhysics.waterBoilingPointC}°C. ${next.mainAlien.loreSummary}`;
     entropyCounterLaw = 'Entropy seeks chemical equilibrium in the upper atmosphere.';
   } else {
     // PHASE 3: Sprite StarCraft Voxel RTS, Literal AI Loopholes, Oil Global Warming & Entropy Optimizer
@@ -947,8 +747,10 @@ export function applyDeterministicAndAiWeave(
           ? 'Because "round" was omitted (or twisted by Player 2), the aliens carved SQUARE wooden wheels that thud and hop along the road at 25% speed!'
           : 'True rotary carts roll smoothly across the isometric block roads!',
         alphaCentauriQuote:
+          getLoopholeRuleById('wheel_loophole')?.quote ||
           '"Technology is never adopted in a vacuum; a wheel without an axle is merely a very heavy frisbee." — Commissioner Pravin Lal',
         entropyOverOptimizationWarning:
+          getLoopholeRuleById('wheel_loophole')?.entropyWarning ||
           'Entropy AI will overload the wagons until the roads rut into impassable trenches.',
         noBacksiesLocked: true,
         status: makeItSquare ? 'loophole_quirk' : 'thriving',
@@ -1018,8 +820,10 @@ export function applyDeterministicAndAiWeave(
           ? 'Just like Hero of Alexandria and 16th-century polymath Taqi al-Din, the aliens use the steam turbine to spin vertical DÖNER KEBAB meat spits and temple bird automatons instead of cars!'
           : 'Reciprocating steam pistons power industrial colony machinery!',
         alphaCentauriQuote:
+          getLoopholeRuleById('steam_doner_loophole')?.quote ||
           '"For fifteen centuries the steam turbine spun skewered lamb before anyone thought to hitch it to a rail." — Galactic Anthropological Datalinks',
         entropyOverOptimizationWarning:
+          getLoopholeRuleById('steam_doner_loophole')?.entropyWarning ||
           'Entropy AI optimizes Döner consumption until every colonist is in a food coma and coal seams ignite global warming!',
         noBacksiesLocked: true,
         status: usedForDoner ? 'loophole_quirk' : 'thriving',
@@ -1082,8 +886,10 @@ export function applyDeterministicAndAiWeave(
           ? 'The aliens stacked wet mud on loose leaves and sticks—and the rain melted the entire hut onto their heads!'
           : 'The aliens piled mud, wood, and leaves into wobbly mounds (vulnerable to the first rainstorm!).',
         alphaCentauriQuote:
+          getLoopholeRuleById('mud_hut_loophole')?.quote ||
           '"Naming the ingredients of a house is not architecture." — Morgan Construction Manual',
         entropyOverOptimizationWarning:
+          getLoopholeRuleById('mud_hut_loophole')?.entropyWarning ||
           'Entropy AI packs colonists into mud heaps until a single storm buries the district.',
         noBacksiesLocked: true,
         status: meltsInRain ? 'sabotaged' : 'loophole_quirk',
@@ -1153,8 +959,10 @@ export function applyDeterministicAndAiWeave(
         missingEngineeringLink: 'No carbon capture or sea-wall dikes constructed!',
         literalOutcome: `Polar ice blocks melted (${next.phase3.climate.polarIceRemaining}% left)! Sea levels rose to Level ${next.phase3.climate.seaLevelY}, flooding low-ground coastal blocks and drowning ${drowned} units!`,
         alphaCentauriQuote:
+          getLoopholeRuleById('fossil_warming_deluge')?.quote ||
           '"Planetary sea levels are rising. Coastal installations will be inundated unless pressure domes are erected immediately." — Sid Meier’s Alpha Centauri Alert',
         entropyOverOptimizationWarning:
+          getLoopholeRuleById('fossil_warming_deluge')?.entropyWarning ||
           'Entropy AI maximizes oil combustion until 100% of the ice caps melt into a global waterworld!',
         noBacksiesLocked: true,
         status: 'over_optimized',
@@ -1296,8 +1104,10 @@ export function applyDeterministicAndAiWeave(
         literalOutcome:
           'Rain turned the low-ground dirt blocks into sticky mud slowing the Orc charge, while gale crosswinds scattered the archers’ arrows!',
         alphaCentauriQuote:
+          getLoopholeRuleById('rts_rampart_siege')?.quote ||
           '"Superior firepower means nothing when your boots are anchored in two feet of primordial mud." — Colonel Corazon Santiago',
         entropyOverOptimizationWarning:
+          getLoopholeRuleById('rts_rampart_siege')?.entropyWarning ||
           'Entropy AI rusts armor and exhausts stamina until both armies collapse in the mud.',
         noBacksiesLocked: true,
         status: 'stressed',

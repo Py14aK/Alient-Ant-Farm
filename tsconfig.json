@@ -12,6 +12,7 @@
     ],
     "skipLibCheck": true,
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "isolatedModules": true,
     "moduleDetection": "force",
     "allowJs": true,
@@ -19,6 +20,24 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@scenes/*": [
+        "./scenes/*"
+      ],
+      "@scripts/*": [
+        "./scripts/*"
+      ],
+      "@autoload/*": [
+        "./autoload/*"
+      ],
+      "@resources/*": [
+        "./resources/*"
+      ],
+      "@addons/*": [
+        "./addons/*"
+      ],
+      "@workflow/*": [
+        "./workflow/*"
       ]
     },
     "allowImportingTsExtensions": true,

@@ -8,7 +8,7 @@ import {
   User,
 } from 'firebase/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
-import { CosmosGameState } from '../types/cosmos';
+import { CosmosGameState } from '@resources/types/cosmos';
 import {
   MessageSquare,
   Send,
@@ -67,6 +67,7 @@ interface LocalNegotiationProposal {
 interface GoogleChatSidePanelProps {
   gameState: CosmosGameState;
   isOpen: boolean;
+  embedded?: boolean;
   onClose: () => void;
   p1Active: string;
   p1Passive: string;
@@ -82,6 +83,7 @@ interface GoogleChatSidePanelProps {
 export const GoogleChatSidePanel: React.FC<GoogleChatSidePanelProps> = ({
   gameState,
   isOpen,
+  embedded = false,
   onClose,
   p1Active,
   p1Passive,
@@ -387,37 +389,44 @@ export const GoogleChatSidePanel: React.FC<GoogleChatSidePanelProps> = ({
     }
   };
 
-  if (!isOpen) return null;
+  if (!embedded && !isOpen) return null;
 
   const consoleConfigUrl = `https://console.cloud.google.com/apis/api/chat.googleapis.com/hangouts-chat?project=${firebaseConfig.projectId}`;
 
   return (
-    <aside className="fixed right-3 bottom-3 top-14 z-30 w-[94vw] max-w-[410px] flex flex-col bg-[#060B09]/98 border-2 border-[#22C55E]/70 rounded-sm shadow-2xl font-mono text-xs pointer-events-auto overflow-hidden">
-      {/* Top StarCraft 1 Comms Header */}
-      <div className="flex items-center justify-between px-3 py-2 bg-[#0B1712] border-b border-[#22C55E]/50">
-        <div className="flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-[#22C55E]" />
-          <div>
-            <div className="font-bold text-[#22C55E] uppercase tracking-wider text-xs">
-              Google Chat Diplomatic Comms
-            </div>
-            <div className="text-[10px] text-slate-400">
-              Active / Passive Move Negotiation Channel
+    <div
+      className={
+        embedded
+          ? 'relative flex flex-col h-full min-h-0 text-xs overflow-hidden'
+          : 'fixed right-3 bottom-3 top-14 z-30 w-[94vw] max-w-[410px] flex flex-col bg-[#060B09]/98 border border-slate-700 rounded-md shadow-2xl text-xs pointer-events-auto overflow-hidden'
+      }
+    >
+      {!embedded && (
+        <div className="flex items-center justify-between px-3 py-2 bg-[#0B1712] border-b border-slate-800">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="w-4 h-4 text-[#22C55E]" />
+            <div>
+              <div className="font-semibold text-[#22C55E] text-xs">
+                Google Chat Comms
+              </div>
+              <div className="text-[10px] text-slate-400">
+                Active / Passive Move Negotiation
+              </div>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1 text-slate-400 hover:text-white bg-slate-900 border border-slate-700 rounded cursor-pointer"
+            title="Close Google Chat Comms"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-1 text-slate-400 hover:text-white bg-[#11221B] border border-[#22C55E]/40 rounded-sm cursor-pointer"
-          title="Close Google Chat Comms Panel"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-      </div>
+      )}
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3">
+      <div className={`flex-1 overflow-y-auto space-y-3 ${embedded ? 'pr-1' : 'p-3'}`}>
         {/* Google Workspace OAuth & Space Connection Bar */}
         <div className="p-2.5 bg-[#09120E] border border-[#1E3A2F] rounded-sm space-y-2">
           <div className="flex items-center justify-between gap-2">
@@ -747,6 +756,6 @@ export const GoogleChatSidePanel: React.FC<GoogleChatSidePanelProps> = ({
           </div>
         </div>
       )}
-    </aside>
+    </div>
   );
 };

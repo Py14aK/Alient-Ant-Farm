@@ -366,6 +366,8 @@ export interface DivergenceLink {
 
 export interface CosmosGameState {
   phase: CosmicPhase;
+  maxUnlockedPhase: CosmicPhase;
+  phase1Locked: boolean;
   globalTurn: number;
   activePlayerTurn: 'player1' | 'player2';
   lastPlayerMove: {

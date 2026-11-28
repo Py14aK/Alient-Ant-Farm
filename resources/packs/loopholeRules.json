@@ -1,0 +1,62 @@
+[
+  {
+    "id": "wheel_loophole",
+    "category": "anthropology_tech",
+    "triggerKeywords": ["wheel", "cart", "wagon"],
+    "guardKeywords": ["round", "circular", "axle"],
+    "sabotageKeywords": ["square"],
+    "voxelEffect": "square_wheel_cart",
+    "quote": "\"Technology is never adopted in a vacuum; a wheel without an axle is merely a very heavy frisbee.\" — Commissioner Pravin Lal",
+    "entropyWarning": "Entropy AI will overload the wagons until the roads rut into impassable trenches."
+  },
+  {
+    "id": "steam_doner_loophole",
+    "category": "anthropology_tech",
+    "triggerKeywords": ["steam", "boiler", "turbine", "aeolipile", "doner", "döner"],
+    "guardKeywords": ["piston", "crank", "locomotive"],
+    "sabotageKeywords": ["doner", "döner"],
+    "voxelEffect": "doner_steam_rotisserie",
+    "quote": "\"For fifteen centuries the steam turbine spun skewered lamb before anyone thought to hitch it to a rail.\" — Galactic Anthropological Datalinks",
+    "entropyWarning": "Entropy AI optimizes Döner consumption until every colonist is in a food coma and coal seams ignite global warming!"
+  },
+  {
+    "id": "mud_hut_loophole",
+    "category": "traffic_civic",
+    "triggerKeywords": ["hut"],
+    "guardKeywords": ["truss", "foundation", "kiln"],
+    "sabotageKeywords": ["rain", "monsoon"],
+    "voxelEffect": "mud_leaf_hut",
+    "quote": "\"Naming the ingredients of a house is not architecture.\" — Morgan Construction Manual",
+    "entropyWarning": "Entropy AI packs colonists into mud heaps until a single storm buries the district."
+  },
+  {
+    "id": "fossil_warming_deluge",
+    "category": "weather_ecology",
+    "triggerKeywords": ["oil", "coal", "fossil", "borehole", "melt", "warming"],
+    "guardKeywords": ["carbon capture", "dike", "seawall"],
+    "sabotageKeywords": ["melt", "raise"],
+    "voxelEffect": "oil_derrick_warming",
+    "quote": "\"Planetary sea levels are rising. Coastal installations will be inundated unless pressure domes are erected immediately.\" — Sid Meier’s Alpha Centauri Alert",
+    "entropyWarning": "Entropy AI maximizes oil combustion until 100% of the ice caps melt into a global waterworld!"
+  },
+  {
+    "id": "easter_island_timber",
+    "category": "agriculture",
+    "triggerKeywords": ["wood", "farm", "lumber", "timber"],
+    "guardKeywords": ["replant", "sacred grove", "forestry quota"],
+    "sabotageKeywords": ["clearcut", "sawmill"],
+    "voxelEffect": "wood_farm",
+    "quote": "\"What was the Easter Islander thinking as he chopped down the very last palm tree?\" — Planetary Ecology Datalink",
+    "entropyWarning": "Entropy AI is making colonists farm ALL the wood—prompt reforestation or rain before collapse!"
+  },
+  {
+    "id": "rts_rampart_siege",
+    "category": "military_siege",
+    "triggerKeywords": ["orc", "100 ", "raider", "zealot", "archer", "rampart", "volley"],
+    "guardKeywords": ["cleats", "fletching"],
+    "sabotageKeywords": ["rain", "wind"],
+    "voxelEffect": "orc_siege",
+    "quote": "\"Superior firepower means nothing when your boots are anchored in two feet of primordial mud.\" — Colonel Corazon Santiago",
+    "entropyWarning": "Entropy AI rusts armor and exhausts stamina until both armies collapse in the mud."
+  }
+]
